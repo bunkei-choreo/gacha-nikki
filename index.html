@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ガチャ日記</title>
+  <meta name="theme-color" content="#ff4f6d">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="app-header">
+    <div class="header-row">
+      <h1 id="app-title">ガチャ日記</h1>
+    </div>
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input id="global-search" type="search" placeholder="アイテム名で検索（例: しんちゃん）" autocomplete="off">
+    </div>
+  </header>
+
+  <main id="view"></main>
+  <input type="file" id="import-file" accept="application/json,.json" hidden>
+
+  <dialog id="series-dialog">
+    <form id="series-form">
+      <h2 id="series-dialog-title">シリーズを追加</h2>
+      <label class="img-drop" id="img-drop">
+        <img id="img-preview" alt="" hidden>
+        <span id="img-hint">📷 台紙の写真を選択</span>
+        <input type="file" id="f-image" accept="image/*" hidden>
+      </label>
+      <label class="field">
+        <span>シリーズ名 <em>*</em></span>
+        <input id="f-name" required placeholder="例: みんなで くまパジャマ">
+      </label>
+      <label class="field">
+        <span>作品名</span>
+        <input id="f-work" list="work-list" placeholder="例: クレヨンしんちゃん">
+        <datalist id="work-list"></datalist>
+      </label>
+      <label class="field">
+        <span>全何種？（コンプ率表示用・任意）</span>
+        <input id="f-total" type="number" min="1" inputmode="numeric" placeholder="例: 5">
+      </label>
+      <div class="dialog-btns">
+        <button type="button" id="btn-dialog-cancel">キャンセル</button>
+        <button type="submit" class="primary">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
